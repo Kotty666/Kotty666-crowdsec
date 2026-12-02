@@ -13,12 +13,14 @@ describe 'crowdsec::whitelist' do
     it { is_expected.to compile.with_all_deps }
 
     it 'renders its own parser file' do
-      is_expected.to contain_file(file).with(
-        ensure: 'file',
-        owner: 'root',
-        group: 'root',
-        mode: '0644',
-      ).that_requires('File[/etc/crowdsec/parsers/s02-enrich]')
+      is_expected.to contain_file(file)
+        .with(
+          ensure: 'file',
+          owner: 'root',
+          group: 'root',
+          mode: '0644',
+        )
+        .that_requires('File[/etc/crowdsec/parsers/s02-enrich]')
         .that_notifies('Service[crowdsec]')
     end
 
